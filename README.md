@@ -142,9 +142,6 @@ Python, Google Earth Engine, pandas, NumPy, scikit-learn, XGBoost, SHAP, pymannk
 
 **Mohammad Ghazaal**, Computer Science (AI) student, India
 GitHub: [@mohammadghazaal](https://github.com/mohammadghazaal)
-Email: YOUR-EMAIL-HERE
-LinkedIn: YOUR-LINKEDIN-LINK-HERE
+Email:mghazaal72@gmail.com
 
-## License
 
-MIT License. See [LICENSE](LICENSE).
