@@ -1,0 +1,5 @@
+,R2,R2_std,RMSE_C
+Linear (all features),0.776,0.037,1.603
+Random Forest (all),0.8,0.043,1.505
+XGBoost (3 basic features),0.616,0.068,2.094
+XGBoost (all features),0.809,0.034,1.475

@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_06bb748fb657a3d129bfabe4034157ff {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/3.5.5/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_06bb748fb657a3d129bfabe4034157ff" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_06bb748fb657a3d129bfabe4034157ff = L.map(
+                "map_06bb748fb657a3d129bfabe4034157ff",
+                {
+                    center: [28.64, 77.15],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_09ee505e14ffc5eba770c62af36f06cb = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_09ee505e14ffc5eba770c62af36f06cb.addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var tile_layer_3940ab41790f9ed33b9e0f0ca2ab75dc = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Esri",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_b1ef53d7dd923bbed087a8d2d894343b = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/9e6f3af4fe6dea7233545f5dffe21de5-2e7e9f045cf50f164f5ab4747ba4b5a2/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_ee840e80bc1615fbb51da77a411f95eb = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/396afc14ac126b30378b794656ab6a44-a71493d3dab461e5cfd7c4e4585a5dd3/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_f708346ab56e7305d837cd6210ba34b2 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/ffa6197654d44fb2e2438083ca672d60-d8e4e4483a71f0bb39fe63abe20e1aca/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_36d9352b32e69a14f9fc49de2a9de700 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/4be5f314b1d7ac9d119b08589dc8468e-c4e405862aa91cfe0ee2acfc6ea5af01/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_134114002168746371c4f2eea5ee806a = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/5ec358981cf9a7493771d2a35ad57e7f-e5b57612c34fd8bd42bf497876a9edd6/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_ed455c1c1a9b85cbc7e2cdb87a387693 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/e44917c5f426d4e3b7c2adceaa9995a9-0c99a88a4d1c2a05b51bbcef78c8fe47/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_2cb27f5198e92f4c8e14a97c5a5d548b = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/6ff0beef4613768cf1cadae206bf22fe-0e2ae1fccc0c612b4cdec929782e9214/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_6937419587a08c55b3177afc6b31e130 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/35172cd92d211e8fdc3ea7b2ee70513d-de2c1ef3e6fc0a862f9389a7ab078254/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_0909cf0087f0e67582f31116b34ca661 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/c9439e8e51349d48795e913c75c1bee4-5b226bfb6327e6221320dcc287226053/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_9e551cd5c2355236d4f26a2fb0add823 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/0269d1e8c77dec3f374124af1c5fae11-76417ee1d1c4f40246843eaf73f740e3/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var tile_layer_17a590700d5e3287e5e7cfe91344ff90 = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/7ab5ece0f8d1deb989395f0ab912e480-383ac9c3cca216dd5c95be71dc0f4a34/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_17a590700d5e3287e5e7cfe91344ff90.addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var tile_layer_b5d9cca836a36f0359f1bc03c456c70c = L.tileLayer(
+                "https://earthengine.googleapis.com/v1/projects/eternal-channel-515623-k4/maps/24a5912fa91d4e9e5cbc188c9fb3b5a9-bb6c91377a5865c3f8249502ee75672d/tiles/{z}/{x}/{y}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Landsat 8/9, Google Earth Engine",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            var marker_268dd345366d038dd00262034c035710 = L.marker(
+                [28.556229091336398, 76.9487683314256],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_e4c4f48a6c79a1e88534be344ef28054 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dd7a430d1d3de6e404438fcc71fd2df0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8e73fde3db0834655c3aed4f4629fd47 = $(`<div id="html_8e73fde3db0834655c3aed4f4629fd47" style="width: 100.0%; height: 100.0%;">Delhi<br>28.5562, 76.9488<br>LST 49.4 °C</div>`)[0];
+                popup_dd7a430d1d3de6e404438fcc71fd2df0.setContent(html_8e73fde3db0834655c3aed4f4629fd47);
+            
+        
+
+        marker_268dd345366d038dd00262034c035710.bindPopup(popup_dd7a430d1d3de6e404438fcc71fd2df0)
+        ;
+
+        
+    
+    
+            marker_268dd345366d038dd00262034c035710.bindTooltip(
+                `<div>
+                     HOT: Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_268dd345366d038dd00262034c035710.setIcon(icon_e4c4f48a6c79a1e88534be344ef28054);
+            
+    
+            var marker_f6c920d6141430f32d42aebe214886b7 = L.marker(
+                [28.725944123528077, 76.98512738107635],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_6410d187d49e2debef94abca6ad9a189 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_be54d73e4beb4a14ac009445de97b486 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a5ae164d78f2545c0fa250b6db25ef38 = $(`<div id="html_a5ae164d78f2545c0fa250b6db25ef38" style="width: 100.0%; height: 100.0%;">Narela<br>28.7259, 76.9851<br>LST 49.0 °C</div>`)[0];
+                popup_be54d73e4beb4a14ac009445de97b486.setContent(html_a5ae164d78f2545c0fa250b6db25ef38);
+            
+        
+
+        marker_f6c920d6141430f32d42aebe214886b7.bindPopup(popup_be54d73e4beb4a14ac009445de97b486)
+        ;
+
+        
+    
+    
+            marker_f6c920d6141430f32d42aebe214886b7.bindTooltip(
+                `<div>
+                     HOT: Narela
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f6c920d6141430f32d42aebe214886b7.setIcon(icon_6410d187d49e2debef94abca6ad9a189);
+            
+    
+            var marker_14f1126a5a2018018be2fe3b20fcbfd8 = L.marker(
+                [28.557138925740794, 77.08851772331863],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_303174e1d84185c84d9a1a84f7a2817a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_031216fcd0bd4fd7b4bd800968c38c27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b343bc167895ac431faacffcc615b96 = $(`<div id="html_3b343bc167895ac431faacffcc615b96" style="width: 100.0%; height: 100.0%;">Delhi<br>28.5571, 77.0885<br>LST 48.4 °C</div>`)[0];
+                popup_031216fcd0bd4fd7b4bd800968c38c27.setContent(html_3b343bc167895ac431faacffcc615b96);
+            
+        
+
+        marker_14f1126a5a2018018be2fe3b20fcbfd8.bindPopup(popup_031216fcd0bd4fd7b4bd800968c38c27)
+        ;
+
+        
+    
+    
+            marker_14f1126a5a2018018be2fe3b20fcbfd8.bindTooltip(
+                `<div>
+                     HOT: Delhi
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_14f1126a5a2018018be2fe3b20fcbfd8.setIcon(icon_303174e1d84185c84d9a1a84f7a2817a);
+            
+    
+            var marker_fff4300695bc7719961579c9c804ee0a = L.marker(
+                [28.6188239219458, 76.92536990067127],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_603f9621ca7a4732e60e7336190dfd7c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5f835224b49f18b990c1aa56eee9dc5e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2082ca0e75c8ea27b505183dc8264e2b = $(`<div id="html_2082ca0e75c8ea27b505183dc8264e2b" style="width: 100.0%; height: 100.0%;">Surakhpur<br>28.6188, 76.9254<br>LST 49.3 °C</div>`)[0];
+                popup_5f835224b49f18b990c1aa56eee9dc5e.setContent(html_2082ca0e75c8ea27b505183dc8264e2b);
+            
+        
+
+        marker_fff4300695bc7719961579c9c804ee0a.bindPopup(popup_5f835224b49f18b990c1aa56eee9dc5e)
+        ;
+
+        
+    
+    
+            marker_fff4300695bc7719961579c9c804ee0a.bindTooltip(
+                `<div>
+                     HOT: Surakhpur
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_fff4300695bc7719961579c9c804ee0a.setIcon(icon_603f9621ca7a4732e60e7336190dfd7c);
+            
+    
+            var marker_7167595e4ab03f69ef10145f8aa6bd98 = L.marker(
+                [28.84109723858539, 77.06845351452345],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_5e71f4081c7d7dfda0aea2c25ca05e0a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_edd36e73aae731a311703064f87488ff = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7b57e22771e9092db55c919ed57389c = $(`<div id="html_d7b57e22771e9092db55c919ed57389c" style="width: 100.0%; height: 100.0%;">Banker<br>28.8411, 77.0685<br>LST 48.4 °C</div>`)[0];
+                popup_edd36e73aae731a311703064f87488ff.setContent(html_d7b57e22771e9092db55c919ed57389c);
+            
+        
+
+        marker_7167595e4ab03f69ef10145f8aa6bd98.bindPopup(popup_edd36e73aae731a311703064f87488ff)
+        ;
+
+        
+    
+    
+            marker_7167595e4ab03f69ef10145f8aa6bd98.bindTooltip(
+                `<div>
+                     HOT: Banker
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7167595e4ab03f69ef10145f8aa6bd98.setIcon(icon_5e71f4081c7d7dfda0aea2c25ca05e0a);
+            
+    
+            var marker_f0690889f8d2080fc60a549f628ce3a4 = L.marker(
+                [28.56003558706363, 76.88630394738678],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_f26904dd2d68cb9559b4ec9b77d0176a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_babae924cf6c89c9ddd2871b04b584c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f3e7ab87de181ca1d734bb6898d45f49 = $(`<div id="html_f3e7ab87de181ca1d734bb6898d45f49" style="width: 100.0%; height: 100.0%;">Najafgarh<br>28.5600, 76.8863<br>LST 50.0 °C</div>`)[0];
+                popup_babae924cf6c89c9ddd2871b04b584c5.setContent(html_f3e7ab87de181ca1d734bb6898d45f49);
+            
+        
+
+        marker_f0690889f8d2080fc60a549f628ce3a4.bindPopup(popup_babae924cf6c89c9ddd2871b04b584c5)
+        ;
+
+        
+    
+    
+            marker_f0690889f8d2080fc60a549f628ce3a4.bindTooltip(
+                `<div>
+                     HOT: Najafgarh
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f0690889f8d2080fc60a549f628ce3a4.setIcon(icon_f26904dd2d68cb9559b4ec9b77d0176a);
+            
+    
+            var marker_61c9d9ce7ca56231a565eb534353b059 = L.marker(
+                [28.794332531614156, 76.9891162504462],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_4db9b204e0b3b536c71461f7645d425f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_43810227f2ee029c51a41181361e9407 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7737bfc2c8829188a0aeb7f4613df340 = $(`<div id="html_7737bfc2c8829188a0aeb7f4613df340" style="width: 100.0%; height: 100.0%;">Narela<br>28.7943, 76.9891<br>LST 48.5 °C</div>`)[0];
+                popup_43810227f2ee029c51a41181361e9407.setContent(html_7737bfc2c8829188a0aeb7f4613df340);
+            
+        
+
+        marker_61c9d9ce7ca56231a565eb534353b059.bindPopup(popup_43810227f2ee029c51a41181361e9407)
+        ;
+
+        
+    
+    
+            marker_61c9d9ce7ca56231a565eb534353b059.bindTooltip(
+                `<div>
+                     HOT: Narela
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_61c9d9ce7ca56231a565eb534353b059.setIcon(icon_4db9b204e0b3b536c71461f7645d425f);
+            
+    
+            var marker_a3e020a9db2cb41734150e2ebd9e086f = L.marker(
+                [28.458326296249606, 77.23276006579643],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_9c1dd5c1e624ff6df0b48986d5213948 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_57d4731400d3e2ee533aebf686ba21ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76f6bb1dcd91e7461f413757dfaaed7a = $(`<div id="html_76f6bb1dcd91e7461f413757dfaaed7a" style="width: 100.0%; height: 100.0%;">South<br>28.4583, 77.2328<br>LST 47.9 °C</div>`)[0];
+                popup_57d4731400d3e2ee533aebf686ba21ed.setContent(html_76f6bb1dcd91e7461f413757dfaaed7a);
+            
+        
+
+        marker_a3e020a9db2cb41734150e2ebd9e086f.bindPopup(popup_57d4731400d3e2ee533aebf686ba21ed)
+        ;
+
+        
+    
+    
+            marker_a3e020a9db2cb41734150e2ebd9e086f.bindTooltip(
+                `<div>
+                     HOT: South
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a3e020a9db2cb41734150e2ebd9e086f.setIcon(icon_9c1dd5c1e624ff6df0b48986d5213948);
+            
+    
+            var marker_ae3e0ecc9b2801bf3a3a8e337a793e07 = L.marker(
+                [28.505106719112536, 77.19572878916297],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_3e6bf7fe53a857df9b1d711c1fa5a496 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5d93b2a1bae6545dfac6409397a0ac48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d9424c39053f417698d93974ba670ce = $(`<div id="html_1d9424c39053f417698d93974ba670ce" style="width: 100.0%; height: 100.0%;">South<br>28.5051, 77.1957<br>LST 37.5 °C</div>`)[0];
+                popup_5d93b2a1bae6545dfac6409397a0ac48.setContent(html_1d9424c39053f417698d93974ba670ce);
+            
+        
+
+        marker_ae3e0ecc9b2801bf3a3a8e337a793e07.bindPopup(popup_5d93b2a1bae6545dfac6409397a0ac48)
+        ;
+
+        
+    
+    
+            marker_ae3e0ecc9b2801bf3a3a8e337a793e07.bindTooltip(
+                `<div>
+                     COOL: South
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ae3e0ecc9b2801bf3a3a8e337a793e07.setIcon(icon_3e6bf7fe53a857df9b1d711c1fa5a496);
+            
+    
+            var marker_aa4215aee0bbf11fec578a3aef461200 = L.marker(
+                [28.612048705430627, 77.27108130004375],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_67bf7fd383abbbf34c26fd7ff0393935 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c76ca0ce4111a7e99f8a128f2f47badf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cb4a9b6a52746eac4fff29e9efe9abdd = $(`<div id="html_cb4a9b6a52746eac4fff29e9efe9abdd" style="width: 100.0%; height: 100.0%;">Commonwealth Games Village<br>28.6120, 77.2711<br>LST 37.1 °C</div>`)[0];
+                popup_c76ca0ce4111a7e99f8a128f2f47badf.setContent(html_cb4a9b6a52746eac4fff29e9efe9abdd);
+            
+        
+
+        marker_aa4215aee0bbf11fec578a3aef461200.bindPopup(popup_c76ca0ce4111a7e99f8a128f2f47badf)
+        ;
+
+        
+    
+    
+            marker_aa4215aee0bbf11fec578a3aef461200.bindTooltip(
+                `<div>
+                     COOL: Commonwealth Games Village
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_aa4215aee0bbf11fec578a3aef461200.setIcon(icon_67bf7fd383abbbf34c26fd7ff0393935);
+            
+    
+            var marker_49c79b6614803336569eae569b08861d = L.marker(
+                [28.63889198448207, 77.03789560480251],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_878d5ff8fc2f6c32d15c4e19e8dc2221 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_71a491dcd1ab81557666c48aff1799c0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e1579d4e2994cbc9ea5fefa4158d120d = $(`<div id="html_e1579d4e2994cbc9ea5fefa4158d120d" style="width: 100.0%; height: 100.0%;">Razapur Khurd<br>28.6389, 77.0379<br>LST 37.4 °C</div>`)[0];
+                popup_71a491dcd1ab81557666c48aff1799c0.setContent(html_e1579d4e2994cbc9ea5fefa4158d120d);
+            
+        
+
+        marker_49c79b6614803336569eae569b08861d.bindPopup(popup_71a491dcd1ab81557666c48aff1799c0)
+        ;
+
+        
+    
+    
+            marker_49c79b6614803336569eae569b08861d.bindTooltip(
+                `<div>
+                     COOL: Razapur Khurd
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_49c79b6614803336569eae569b08861d.setIcon(icon_878d5ff8fc2f6c32d15c4e19e8dc2221);
+            
+    
+            var marker_3b10c166e914555bca34d42b6f2692b5 = L.marker(
+                [28.61310222928823, 77.17906845031438],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_45ad6da7e7c82ac3b8718d0023d54f97 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5936fbf71dc099542240136b1fc1001c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e01245521530b47df18c49ee8a12fded = $(`<div id="html_e01245521530b47df18c49ee8a12fded" style="width: 100.0%; height: 100.0%;">Central Ridge Reserve Forest<br>28.6131, 77.1791<br>LST 37.4 °C</div>`)[0];
+                popup_5936fbf71dc099542240136b1fc1001c.setContent(html_e01245521530b47df18c49ee8a12fded);
+            
+        
+
+        marker_3b10c166e914555bca34d42b6f2692b5.bindPopup(popup_5936fbf71dc099542240136b1fc1001c)
+        ;
+
+        
+    
+    
+            marker_3b10c166e914555bca34d42b6f2692b5.bindTooltip(
+                `<div>
+                     COOL: Central Ridge Reserve Forest
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3b10c166e914555bca34d42b6f2692b5.setIcon(icon_45ad6da7e7c82ac3b8718d0023d54f97);
+            
+    
+            var marker_ae0222bf1af34cdf8b21f838c13844d9 = L.marker(
+                [28.738378677518625, 77.20204868741287],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_5ba9cc17b07f497f219d65afc42dfb5e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5fee457a487f71b258d48a8641e0ae95 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37e3b8aaa69bbc25de06803b59e5d57c = $(`<div id="html_37e3b8aaa69bbc25de06803b59e5d57c" style="width: 100.0%; height: 100.0%;">Wazirabad<br>28.7384, 77.2020<br>LST 37.0 °C</div>`)[0];
+                popup_5fee457a487f71b258d48a8641e0ae95.setContent(html_37e3b8aaa69bbc25de06803b59e5d57c);
+            
+        
+
+        marker_ae0222bf1af34cdf8b21f838c13844d9.bindPopup(popup_5fee457a487f71b258d48a8641e0ae95)
+        ;
+
+        
+    
+    
+            marker_ae0222bf1af34cdf8b21f838c13844d9.bindTooltip(
+                `<div>
+                     COOL: Wazirabad
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ae0222bf1af34cdf8b21f838c13844d9.setIcon(icon_5ba9cc17b07f497f219d65afc42dfb5e);
+            
+    
+            var circle_c5044e53533b7cf8804e7cf69933cbd6 = L.circle(
+                [28.5285, 77.219],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 250, "stroke": true, "weight": 3}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var marker_afe664b8d08028a04640b204aa72606a = L.marker(
+                [28.5285, 77.219],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_4f874d0cda18222fba698b53a83c5f63 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_97a93d29c41bc580ac7470aa0db40e4c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6167b0b067971152f8986b22a7057576 = $(`<div id="html_6167b0b067971152f8986b22a7057576" style="width: 100.0%; height: 100.0%;"><b>Saket</b><br>LST 41.9 °C<br>-0.7 °C vs Delhi average</div>`)[0];
+                popup_97a93d29c41bc580ac7470aa0db40e4c.setContent(html_6167b0b067971152f8986b22a7057576);
+            
+        
+
+        marker_afe664b8d08028a04640b204aa72606a.bindPopup(popup_97a93d29c41bc580ac7470aa0db40e4c)
+        ;
+
+        
+    
+    
+            marker_afe664b8d08028a04640b204aa72606a.bindTooltip(
+                `<div>
+                     Saket: 41.9 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_afe664b8d08028a04640b204aa72606a.setIcon(icon_4f874d0cda18222fba698b53a83c5f63);
+            
+    
+            var circle_8c4e901ed0fbd4a1993d6c790166a868 = L.circle(
+                [28.56, 77.2005],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 250, "stroke": true, "weight": 3}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var marker_bedbb67937c218d4318348ae0d61afa2 = L.marker(
+                [28.56, 77.2005],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_6654e2be8aaff18c130d53aeaeefc066 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_146b9f665379bc968e55c1ef3f230f31 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6efb098b1d04b7cd37e197ecc6b28833 = $(`<div id="html_6efb098b1d04b7cd37e197ecc6b28833" style="width: 100.0%; height: 100.0%;"><b>Jamia Hamdard</b><br>LST 40.1 °C<br>-2.5 °C vs Delhi average</div>`)[0];
+                popup_146b9f665379bc968e55c1ef3f230f31.setContent(html_6efb098b1d04b7cd37e197ecc6b28833);
+            
+        
+
+        marker_bedbb67937c218d4318348ae0d61afa2.bindPopup(popup_146b9f665379bc968e55c1ef3f230f31)
+        ;
+
+        
+    
+    
+            marker_bedbb67937c218d4318348ae0d61afa2.bindTooltip(
+                `<div>
+                     Jamia Hamdard: 40.1 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bedbb67937c218d4318348ae0d61afa2.setIcon(icon_6654e2be8aaff18c130d53aeaeefc066);
+            
+    
+            var circle_75ccb1c65bd13a6e2e508920dce6927f = L.circle(
+                [28.5486, 77.2344],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 250, "stroke": true, "weight": 3}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var marker_6e619d998bb628978af67da60a92aefa = L.marker(
+                [28.5486, 77.2344],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_22d67e42aa44056759930442d61d00dd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf3326e237eeaad44bfaedd835130267 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f5567dd40ca27eb786e142114fc5540 = $(`<div id="html_2f5567dd40ca27eb786e142114fc5540" style="width: 100.0%; height: 100.0%;"><b>GK-1</b><br>LST 40.7 °C<br>-1.9 °C vs Delhi average</div>`)[0];
+                popup_cf3326e237eeaad44bfaedd835130267.setContent(html_2f5567dd40ca27eb786e142114fc5540);
+            
+        
+
+        marker_6e619d998bb628978af67da60a92aefa.bindPopup(popup_cf3326e237eeaad44bfaedd835130267)
+        ;
+
+        
+    
+    
+            marker_6e619d998bb628978af67da60a92aefa.bindTooltip(
+                `<div>
+                     GK-1: 40.7 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6e619d998bb628978af67da60a92aefa.setIcon(icon_22d67e42aa44056759930442d61d00dd);
+            
+    
+            var circle_c8cf063561cdf8c9daac6e7eeccff3f1 = L.circle(
+                [28.5355, 77.2417],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 250, "stroke": true, "weight": 3}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var marker_21b68cda50b1dadbffb16f62b5c6d6f3 = L.marker(
+                [28.5355, 77.2417],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_9705f93547cd733baed43387e7db0b41 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3202e511acaf931823a73366e7ef5373 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d82fc2785cafd8f7bb0e04265ca02792 = $(`<div id="html_d82fc2785cafd8f7bb0e04265ca02792" style="width: 100.0%; height: 100.0%;"><b>GK-2</b><br>LST 39.6 °C<br>-3.0 °C vs Delhi average</div>`)[0];
+                popup_3202e511acaf931823a73366e7ef5373.setContent(html_d82fc2785cafd8f7bb0e04265ca02792);
+            
+        
+
+        marker_21b68cda50b1dadbffb16f62b5c6d6f3.bindPopup(popup_3202e511acaf931823a73366e7ef5373)
+        ;
+
+        
+    
+    
+            marker_21b68cda50b1dadbffb16f62b5c6d6f3.bindTooltip(
+                `<div>
+                     GK-2: 39.6 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_21b68cda50b1dadbffb16f62b5c6d6f3.setIcon(icon_9705f93547cd733baed43387e7db0b41);
+            
+    
+            var circle_b091138b8fe478aaed6a122a2da128e7 = L.circle(
+                [28.5677, 77.2433],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 250, "stroke": true, "weight": 3}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var marker_c5c3e04c42544e77d75e1a7524f17759 = L.marker(
+                [28.5677, 77.2433],
+                {
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+        
+    
+            var icon_ba49ae0a5c15417d16d52f6f40c68af7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b0e2e7942866f8f6eab21e03d2ca36ef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2b2c0785dba29365c9bd9630650bddbf = $(`<div id="html_2b2c0785dba29365c9bd9630650bddbf" style="width: 100.0%; height: 100.0%;"><b>Lajpat Nagar</b><br>LST 41.0 °C<br>-1.6 °C vs Delhi average</div>`)[0];
+                popup_b0e2e7942866f8f6eab21e03d2ca36ef.setContent(html_2b2c0785dba29365c9bd9630650bddbf);
+            
+        
+
+        marker_c5c3e04c42544e77d75e1a7524f17759.bindPopup(popup_b0e2e7942866f8f6eab21e03d2ca36ef)
+        ;
+
+        
+    
+    
+            marker_c5c3e04c42544e77d75e1a7524f17759.bindTooltip(
+                `<div>
+                     Lajpat Nagar: 41.0 °C
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c5c3e04c42544e77d75e1a7524f17759.setIcon(icon_ba49ae0a5c15417d16d52f6f40c68af7);
+            
+    
+    var color_map_e835d5edde0e5c1e9230a5846c2b285b = {};
+
+    
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.color = d3.scale.threshold()
+              .domain([36.0, 36.02805611222445, 36.056112224448896, 36.08416833667334, 36.1122244488978, 36.140280561122246, 36.168336673346694, 36.19639278557114, 36.22444889779559, 36.25250501002004, 36.28056112224449, 36.30861723446894, 36.33667334669339, 36.364729458917836, 36.392785571142284, 36.42084168336673, 36.44889779559118, 36.476953907815634, 36.50501002004008, 36.53306613226453, 36.56112224448898, 36.589178356713425, 36.61723446893787, 36.64529058116233, 36.673346693386776, 36.701402805611224, 36.72945891783567, 36.75751503006012, 36.78557114228457, 36.813627254509015, 36.84168336673347, 36.86973947895792, 36.897795591182366, 36.92585170340681, 36.95390781563126, 36.98196392785571, 37.01002004008016, 37.03807615230461, 37.06613226452906, 37.09418837675351, 37.122244488977955, 37.1503006012024, 37.17835671342685, 37.206412825651306, 37.234468937875754, 37.2625250501002, 37.29058116232465, 37.3186372745491, 37.346693386773545, 37.37474949899799, 37.40280561122245, 37.430861723446895, 37.45891783567134, 37.48697394789579, 37.51503006012024, 37.54308617234469, 37.57114228456914, 37.59919839679359, 37.62725450901804, 37.655310621242485, 37.68336673346693, 37.71142284569138, 37.73947895791583, 37.76753507014028, 37.79559118236473, 37.82364729458918, 37.85170340681363, 37.879759519038075, 37.90781563126252, 37.93587174348697, 37.963927855711425, 37.99198396793587, 38.02004008016032, 38.04809619238477, 38.07615230460922, 38.104208416833664, 38.13226452905812, 38.16032064128257, 38.188376753507015, 38.21643286573146, 38.24448897795591, 38.27254509018036, 38.300601202404806, 38.32865731462926, 38.35671342685371, 38.38476953907816, 38.412825651302605, 38.44088176352705, 38.4689378757515, 38.496993987975955, 38.5250501002004, 38.55310621242485, 38.5811623246493, 38.609218436873746, 38.637274549098194, 38.66533066132264, 38.6933867735471, 38.721442885771545, 38.74949899799599, 38.77755511022044, 38.80561122244489, 38.833667334669336, 38.86172344689379, 38.88977955911824, 38.91783567134269, 38.945891783567134, 38.97394789579158, 39.00200400801603, 39.03006012024048, 39.05811623246493, 39.08617234468938, 39.11422845691383, 39.142284569138276, 39.170340681362724, 39.19839679358717, 39.22645290581163, 39.254509018036075, 39.28256513026052, 39.31062124248497, 39.33867735470942, 39.366733466933866, 39.394789579158314, 39.42284569138277, 39.450901803607216, 39.478957915831664, 39.50701402805611, 39.53507014028056, 39.56312625250501, 39.59118236472946, 39.61923847695391, 39.64729458917836, 39.675350701402806, 39.703406813627254, 39.7314629258517, 39.75951903807615, 39.787575150300604, 39.81563126252505, 39.8436873747495, 39.87174348697395, 39.899799599198396, 39.92785571142284, 39.9559118236473, 39.983967935871746, 40.012024048096194, 40.04008016032064, 40.06813627254509, 40.09619238476954, 40.124248496993985, 40.15230460921843, 40.18036072144289, 40.208416833667336, 40.236472945891784, 40.26452905811623, 40.29258517034068, 40.320641282565134, 40.34869739478958, 40.37675350701403, 40.40480961923848, 40.432865731462925, 40.46092184368737, 40.48897795591182, 40.51703406813627, 40.545090180360724, 40.57314629258517, 40.60120240480962, 40.62925851703407, 40.657314629258515, 40.68537074148296, 40.71342685370742, 40.741482965931866, 40.76953907815631, 40.79759519038076, 40.82565130260521, 40.85370741482966, 40.881763527054105, 40.90981963927856, 40.93787575150301, 40.965931863727455, 40.9939879759519, 41.02204408817635, 41.0501002004008, 41.078156312625254, 41.1062124248497, 41.13426853707415, 41.1623246492986, 41.190380761523045, 41.21843687374749, 41.24649298597194, 41.274549098196395, 41.30260521042084, 41.33066132264529, 41.35871743486974, 41.38677354709419, 41.414829659318634, 41.44288577154309, 41.47094188376754, 41.498997995991985, 41.52705410821643, 41.55511022044088, 41.58316633266533, 41.611222444889776, 41.63927855711423, 41.66733466933868, 41.69539078156313, 41.723446893787575, 41.75150300601202, 41.77955911823647, 41.807615230460925, 41.83567134268537, 41.86372745490982, 41.89178356713427, 41.91983967935872, 41.947895791583164, 41.97595190380761, 42.00400801603207, 42.032064128256515, 42.06012024048096, 42.08817635270541, 42.11623246492986, 42.144288577154306, 42.17234468937876, 42.20040080160321, 42.22845691382766, 42.256513026052104, 42.28456913827655, 42.312625250501, 42.34068136272545, 42.3687374749499, 42.39679358717435, 42.4248496993988, 42.452905811623246, 42.480961923847694, 42.50901803607214, 42.5370741482966, 42.565130260521045, 42.59318637274549, 42.62124248496994, 42.64929859719439, 42.677354709418836, 42.705410821643284, 42.73346693386773, 42.76152304609219, 42.789579158316634, 42.81763527054108, 42.84569138276553, 42.87374749498998, 42.90180360721443, 42.92985971943888, 42.95791583166333, 42.985971943887776, 43.014028056112224, 43.04208416833667, 43.07014028056112, 43.09819639278557, 43.12625250501002, 43.15430861723447, 43.18236472945892, 43.210420841683366, 43.23847695390781, 43.26653306613227, 43.294589178356716, 43.322645290581164, 43.35070140280561, 43.37875751503006, 43.40681362725451, 43.434869739478955, 43.4629258517034, 43.49098196392786, 43.519038076152306, 43.547094188376754, 43.5751503006012, 43.60320641282565, 43.6312625250501, 43.65931863727455, 43.687374749499, 43.71543086172345, 43.743486973947896, 43.77154308617234, 43.79959919839679, 43.82765531062124, 43.855711422845694, 43.88376753507014, 43.91182364729459, 43.93987975951904, 43.967935871743485, 43.99599198396793, 44.02404809619239, 44.052104208416836, 44.08016032064128, 44.10821643286573, 44.13627254509018, 44.16432865731463, 44.192384769539075, 44.22044088176353, 44.24849699398798, 44.276553106212425, 44.30460921843687, 44.33266533066132, 44.360721442885776, 44.388777555110224, 44.41683366733467, 44.44488977955912, 44.47294589178357, 44.501002004008015, 44.52905811623246, 44.55711422845691, 44.58517034068136, 44.61322645290581, 44.64128256513026, 44.66933867735471, 44.69739478957916, 44.725450901803605, 44.75350701402806, 44.78156312625251, 44.809619238476955, 44.8376753507014, 44.86573146292585, 44.8937875751503, 44.921843687374746, 44.949899799599194, 44.97795591182365, 45.0060120240481, 45.034068136272545, 45.06212424849699, 45.09018036072144, 45.118236472945895, 45.14629258517034, 45.17434869739479, 45.20240480961924, 45.23046092184369, 45.258517034068134, 45.28657314629258, 45.31462925851703, 45.342685370741485, 45.37074148296593, 45.39879759519038, 45.42685370741483, 45.454909819639276, 45.48296593186373, 45.51102204408818, 45.53907815631263, 45.567134268537075, 45.59519038076152, 45.62324649298597, 45.65130260521042, 45.679358717434866, 45.70741482965932, 45.73547094188377, 45.763527054108216, 45.791583166332664, 45.81963927855711, 45.84769539078157, 45.875751503006015, 45.90380761523046, 45.93186372745491, 45.95991983967936, 45.987975951903806, 46.016032064128254, 46.0440881763527, 46.07214428857716, 46.100200400801604, 46.12825651302605, 46.1563126252505, 46.18436873747495, 46.2124248496994, 46.24048096192385, 46.2685370741483, 46.296593186372746, 46.324649298597194, 46.35270541082164, 46.38076152304609, 46.40881763527054, 46.43687374749499, 46.46492985971944, 46.49298597194389, 46.521042084168336, 46.549098196392784, 46.57715430861724, 46.605210420841686, 46.633266533066134, 46.66132264529058, 46.68937875751503, 46.71743486973948, 46.745490981963925, 46.77354709418837, 46.80160320641283, 46.829659318637276, 46.857715430861724, 46.88577154308617, 46.91382765531062, 46.941883767535074, 46.96993987975952, 46.99799599198397, 47.02605210420842, 47.054108216432866, 47.08216432865731, 47.11022044088176, 47.13827655310621, 47.16633266533066, 47.19438877755511, 47.22244488977956, 47.25050100200401, 47.278557114228455, 47.30661322645291, 47.33466933867736, 47.362725450901806, 47.390781563126254, 47.4188376753507, 47.44689378757515, 47.4749498997996, 47.503006012024045, 47.53106212424849, 47.55911823647295, 47.587174348697395, 47.61523046092184, 47.64328657314629, 47.67134268537074, 47.699398797595194, 47.72745490981964, 47.75551102204409, 47.78356713426854, 47.811623246492985, 47.83967935871743, 47.86773547094188, 47.89579158316633, 47.92384769539078, 47.95190380761523, 47.97995991983968, 48.00801603206413, 48.036072144288575, 48.06412825651303, 48.09218436873748, 48.120240480961925, 48.14829659318637, 48.17635270541082, 48.20440881763527, 48.23246492985972, 48.260521042084164, 48.28857715430862, 48.31663326653307, 48.344689378757515, 48.37274549098196, 48.40080160320641, 48.428857715430865, 48.45691382765531, 48.48496993987976, 48.51302605210421, 48.54108216432866, 48.569138276553105, 48.59719438877755, 48.625250501002, 48.653306613226455, 48.6813627254509, 48.70941883767535, 48.7374749498998, 48.765531062124246, 48.7935871743487, 48.82164328657315, 48.8496993987976, 48.877755511022045, 48.90581162324649, 48.93386773547094, 48.96192384769539, 48.989979959919836, 49.01803607214429, 49.04609218436874, 49.07414829659319, 49.102204408817634, 49.13026052104208, 49.15831663326654, 49.186372745490985, 49.21442885771543, 49.24248496993988, 49.27054108216433, 49.298597194388776, 49.326653306613224, 49.35470941883767, 49.38276553106213, 49.410821643286575, 49.43887775551102, 49.46693386773547, 49.49498997995992, 49.52304609218437, 49.55110220440882, 49.57915831663327, 49.607214428857716, 49.635270541082164, 49.66332665330661, 49.69138276553106, 49.71943887775551, 49.74749498997996, 49.77555110220441, 49.80360721442886, 49.831663326653306, 49.859719438877754, 49.88777555110221, 49.91583166332666, 49.943887775551104, 49.97194388777555, 50.0])
+              .range(['#0000ffff', '#0101feff', '#0202fdff', '#0303fcff', '#0404fbff', '#0505faff', '#0606f9ff', '#0707f8ff', '#0808f7ff', '#0909f6ff', '#0a0af5ff', '#0b0bf4ff', '#0c0cf3ff', '#0d0df2ff', '#0e0ef1ff', '#0f0ff0ff', '#1010efff', '#1111eeff', '#1212edff', '#1313ecff', '#1414ebff', '#1515eaff', '#1616e9ff', '#1717e8ff', '#1818e7ff', '#1919e6ff', '#1a1ae5ff', '#1b1be4ff', '#1c1ce3ff', '#1d1de2ff', '#1e1ee1ff', '#1f1fe0ff', '#2020dfff', '#2121deff', '#2222ddff', '#2323dcff', '#2424dbff', '#2525daff', '#2626d9ff', '#2828d7ff', '#2929d6ff', '#2a2ad5ff', '#2b2bd4ff', '#2c2cd3ff', '#2d2dd2ff', '#2e2ed1ff', '#2f2fd0ff', '#3030cfff', '#3131ceff', '#3232cdff', '#3333ccff', '#3434cbff', '#3535caff', '#3636c9ff', '#3737c8ff', '#3838c7ff', '#3939c6ff', '#3a3ac5ff', '#3b3bc4ff', '#3c3cc3ff', '#3d3dc2ff', '#3e3ec1ff', '#3f3fc0ff', '#4040bfff', '#4141beff', '#4242bdff', '#4343bcff', '#4444bbff', '#4545baff', '#4646b9ff', '#4747b8ff', '#4848b7ff', '#4949b6ff', '#4a4ab5ff', '#4b4bb4ff', '#4c4cb3ff', '#4d4db2ff', '#4f4fb0ff', '#5050afff', '#5151aeff', '#5252adff', '#5353acff', '#5454abff', '#5555aaff', '#5656a9ff', '#5757a8ff', '#5858a7ff', '#5959a6ff', '#5a5aa5ff', '#5b5ba4ff', '#5c5ca3ff', '#5d5da2ff', '#5e5ea1ff', '#5f5fa0ff', '#60609fff', '#61619eff', '#62629dff', '#63639cff', '#64649bff', '#65659aff', '#666699ff', '#676798ff', '#686897ff', '#696996ff', '#6a6a95ff', '#6b6b94ff', '#6c6c93ff', '#6d6d92ff', '#6e6e91ff', '#6f6f90ff', '#70708fff', '#71718eff', '#72728dff', '#73738cff', '#74748bff', '#75758aff', '#777788ff', '#787887ff', '#797986ff', '#7a7a85ff', '#7b7b84ff', '#7c7c83ff', '#7d7d82ff', '#7e7e81ff', '#7f7f80ff', '#80807fff', '#81817eff', '#82827dff', '#83837cff', '#84847bff', '#85857aff', '#868679ff', '#878778ff', '#888877ff', '#898976ff', '#8a8a75ff', '#8b8b74ff', '#8c8c73ff', '#8d8d72ff', '#8e8e71ff', '#8f8f70ff', '#90906fff', '#91916eff', '#92926dff', '#93936cff', '#94946bff', '#95956aff', '#969669ff', '#979768ff', '#989867ff', '#999966ff', '#9a9a65ff', '#9b9b64ff', '#9c9c63ff', '#9e9e61ff', '#9f9f60ff', '#a0a05fff', '#a1a15eff', '#a2a25dff', '#a3a35cff', '#a4a45bff', '#a5a55aff', '#a6a659ff', '#a7a758ff', '#a8a857ff', '#a9a956ff', '#aaaa55ff', '#abab54ff', '#acac53ff', '#adad52ff', '#aeae51ff', '#afaf50ff', '#b0b04fff', '#b1b14eff', '#b2b24dff', '#b3b34cff', '#b4b44bff', '#b5b54aff', '#b6b649ff', '#b7b748ff', '#b8b847ff', '#b9b946ff', '#baba45ff', '#bbbb44ff', '#bcbc43ff', '#bdbd42ff', '#bebe41ff', '#bfbf40ff', '#c0c03fff', '#c1c13eff', '#c2c23dff', '#c3c33cff', '#c5c53aff', '#c6c639ff', '#c7c738ff', '#c8c837ff', '#c9c936ff', '#caca35ff', '#cbcb34ff', '#cccc33ff', '#cdcd32ff', '#cece31ff', '#cfcf30ff', '#d0d02fff', '#d1d12eff', '#d2d22dff', '#d3d32cff', '#d4d42bff', '#d5d52aff', '#d6d629ff', '#d7d728ff', '#d8d827ff', '#d9d926ff', '#dada25ff', '#dbdb24ff', '#dcdc23ff', '#dddd22ff', '#dede21ff', '#dfdf20ff', '#e0e01fff', '#e1e11eff', '#e2e21dff', '#e3e31cff', '#e4e41bff', '#e5e51aff', '#e6e619ff', '#e7e718ff', '#e8e817ff', '#e9e916ff', '#eaea15ff', '#ebeb14ff', '#eded12ff', '#eeee11ff', '#efef10ff', '#f0f00fff', '#f1f10eff', '#f2f20dff', '#f3f30cff', '#f4f40bff', '#f5f50aff', '#f6f609ff', '#f7f708ff', '#f8f807ff', '#f9f906ff', '#fafa05ff', '#fbfb04ff', '#fcfc03ff', '#fdfd02ff', '#fefe01ff', '#ffff00ff', '#ffff00ff', '#fffe00ff', '#fffd00ff', '#fffc00ff', '#fffb00ff', '#fffa00ff', '#fff900ff', '#fff800ff', '#fff700ff', '#fff600ff', '#fff500ff', '#fff400ff', '#fff300ff', '#fff200ff', '#fff100ff', '#fff000ff', '#ffef00ff', '#ffee00ff', '#ffed00ff', '#ffeb00ff', '#ffea00ff', '#ffe900ff', '#ffe800ff', '#ffe700ff', '#ffe600ff', '#ffe500ff', '#ffe400ff', '#ffe300ff', '#ffe200ff', '#ffe100ff', '#ffe000ff', '#ffdf00ff', '#ffde00ff', '#ffdd00ff', '#ffdc00ff', '#ffdb00ff', '#ffda00ff', '#ffd900ff', '#ffd800ff', '#ffd700ff', '#ffd600ff', '#ffd500ff', '#ffd400ff', '#ffd300ff', '#ffd200ff', '#ffd100ff', '#ffd000ff', '#ffcf00ff', '#ffce00ff', '#ffcd00ff', '#ffcc00ff', '#ffcb00ff', '#ffca00ff', '#ffc900ff', '#ffc800ff', '#ffc700ff', '#ffc600ff', '#ffc500ff', '#ffc300ff', '#ffc200ff', '#ffc100ff', '#ffc000ff', '#ffbf00ff', '#ffbe00ff', '#ffbd00ff', '#ffbc00ff', '#ffbb00ff', '#ffba00ff', '#ffb900ff', '#ffb800ff', '#ffb700ff', '#ffb600ff', '#ffb500ff', '#ffb400ff', '#ffb300ff', '#ffb200ff', '#ffb100ff', '#ffb000ff', '#ffaf00ff', '#ffae00ff', '#ffad00ff', '#ffac00ff', '#ffab00ff', '#ffaa00ff', '#ffa900ff', '#ffa800ff', '#ffa700ff', '#ffa600ff', '#ffa500ff', '#ffa400ff', '#ffa300ff', '#ffa200ff', '#ffa100ff', '#ffa000ff', '#ff9f00ff', '#ff9e00ff', '#ff9c00ff', '#ff9b00ff', '#ff9a00ff', '#ff9900ff', '#ff9800ff', '#ff9700ff', '#ff9600ff', '#ff9500ff', '#ff9400ff', '#ff9300ff', '#ff9200ff', '#ff9100ff', '#ff9000ff', '#ff8f00ff', '#ff8e00ff', '#ff8d00ff', '#ff8c00ff', '#ff8b00ff', '#ff8a00ff', '#ff8900ff', '#ff8800ff', '#ff8700ff', '#ff8600ff', '#ff8500ff', '#ff8400ff', '#ff8300ff', '#ff8200ff', '#ff8100ff', '#ff8000ff', '#ff7f00ff', '#ff7e00ff', '#ff7d00ff', '#ff7c00ff', '#ff7b00ff', '#ff7a00ff', '#ff7900ff', '#ff7800ff', '#ff7700ff', '#ff7500ff', '#ff7400ff', '#ff7300ff', '#ff7200ff', '#ff7100ff', '#ff7000ff', '#ff6f00ff', '#ff6e00ff', '#ff6d00ff', '#ff6c00ff', '#ff6b00ff', '#ff6a00ff', '#ff6900ff', '#ff6800ff', '#ff6700ff', '#ff6600ff', '#ff6500ff', '#ff6400ff', '#ff6300ff', '#ff6200ff', '#ff6100ff', '#ff6000ff', '#ff5f00ff', '#ff5e00ff', '#ff5d00ff', '#ff5c00ff', '#ff5b00ff', '#ff5a00ff', '#ff5900ff', '#ff5800ff', '#ff5700ff', '#ff5600ff', '#ff5500ff', '#ff5400ff', '#ff5300ff', '#ff5200ff', '#ff5100ff', '#ff5000ff', '#ff4f00ff', '#ff4d00ff', '#ff4c00ff', '#ff4b00ff', '#ff4a00ff', '#ff4900ff', '#ff4800ff', '#ff4700ff', '#ff4600ff', '#ff4500ff', '#ff4400ff', '#ff4300ff', '#ff4200ff', '#ff4100ff', '#ff4000ff', '#ff3f00ff', '#ff3e00ff', '#ff3d00ff', '#ff3c00ff', '#ff3b00ff', '#ff3a00ff', '#ff3900ff', '#ff3800ff', '#ff3700ff', '#ff3600ff', '#ff3500ff', '#ff3400ff', '#ff3300ff', '#ff3200ff', '#ff3100ff', '#ff3000ff', '#ff2f00ff', '#ff2e00ff', '#ff2d00ff', '#ff2c00ff', '#ff2b00ff', '#ff2a00ff', '#ff2900ff', '#ff2800ff', '#ff2600ff', '#ff2500ff', '#ff2400ff', '#ff2300ff', '#ff2200ff', '#ff2100ff', '#ff2000ff', '#ff1f00ff', '#ff1e00ff', '#ff1d00ff', '#ff1c00ff', '#ff1b00ff', '#ff1a00ff', '#ff1900ff', '#ff1800ff', '#ff1700ff', '#ff1600ff', '#ff1500ff', '#ff1400ff', '#ff1300ff', '#ff1200ff', '#ff1100ff', '#ff1000ff', '#ff0f00ff', '#ff0e00ff', '#ff0d00ff', '#ff0c00ff', '#ff0b00ff', '#ff0a00ff', '#ff0900ff', '#ff0800ff', '#ff0700ff', '#ff0600ff', '#ff0500ff', '#ff0400ff', '#ff0300ff', '#ff0200ff', '#ff0100ff', '#ff0000ff']);
+    
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.x = d3.scale.linear()
+              .domain([36.0, 50.0])
+              .range([0, 450 - 50]);
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.legend = L.control({position: 'topright'});
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.legend.onAdd = function (map) {var div = L.DomUtil.create('div', 'legend'); return div};
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.legend.addTo(map_06bb748fb657a3d129bfabe4034157ff);
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.xAxis = d3.svg.axis()
+        .scale(color_map_e835d5edde0e5c1e9230a5846c2b285b.x)
+        .orient("top")
+        .tickSize(1)
+        .tickValues([36.0, 43.0, 50.0]);
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.svg = d3.select(".legend.leaflet-control").append("svg")
+        .attr("id", 'legend')
+        .attr("width", 450)
+        .attr("height", 40);
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.g = color_map_e835d5edde0e5c1e9230a5846c2b285b.svg.append("g")
+        .attr("class", "key")
+        .attr("fill", "black")
+        .attr("transform", "translate(25,16)");
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.g.selectAll("rect")
+        .data(color_map_e835d5edde0e5c1e9230a5846c2b285b.color.range().map(function(d, i) {
+          return {
+            x0: i ? color_map_e835d5edde0e5c1e9230a5846c2b285b.x(color_map_e835d5edde0e5c1e9230a5846c2b285b.color.domain()[i - 1]) : color_map_e835d5edde0e5c1e9230a5846c2b285b.x.range()[0],
+            x1: i < color_map_e835d5edde0e5c1e9230a5846c2b285b.color.domain().length ? color_map_e835d5edde0e5c1e9230a5846c2b285b.x(color_map_e835d5edde0e5c1e9230a5846c2b285b.color.domain()[i]) : color_map_e835d5edde0e5c1e9230a5846c2b285b.x.range()[1],
+            z: d
+          };
+        }))
+      .enter().append("rect")
+        .attr("height", 40 - 30)
+        .attr("x", function(d) { return d.x0; })
+        .attr("width", function(d) { return d.x1 - d.x0; })
+        .style("fill", function(d) { return d.z; });
+
+    color_map_e835d5edde0e5c1e9230a5846c2b285b.g.call(color_map_e835d5edde0e5c1e9230a5846c2b285b.xAxis).append("text")
+        .attr("class", "caption")
+        .attr("y", 21)
+        .attr("fill", "black")
+        .text("LST (\u00b0C)");
+    
+                var lat_lng_popup_2c532076247693f5ecda364d4c125909 = L.popup();
+                function latLngPop(e) {
+                    lat_lng_popup_2c532076247693f5ecda364d4c125909
+                        .setLatLng(e.latlng)
+                        .setContent("Latitude: " + e.latlng.lat.toFixed(4) +
+                                    "<br>Longitude: " + e.latlng.lng.toFixed(4))
+                        .openOn(map_06bb748fb657a3d129bfabe4034157ff);
+                    }
+                map_06bb748fb657a3d129bfabe4034157ff.on('click', latLngPop);
+            
+    
+            var mouse_position_a2abc4807d2a5e5abf31ed3e7945fb56 = new L.Control.MousePosition(
+                {
+  "position": "bottomright",
+  "separator": " : ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 5,
+  "prefix": "Lat/Lon:",
+}
+            );
+            mouse_position_a2abc4807d2a5e5abf31ed3e7945fb56.options["latFormatter"] =
+                undefined;
+            mouse_position_a2abc4807d2a5e5abf31ed3e7945fb56.options["lngFormatter"] =
+                undefined;
+            map_06bb748fb657a3d129bfabe4034157ff.addControl(mouse_position_a2abc4807d2a5e5abf31ed3e7945fb56);
+        
+    
+            var layer_control_dbb1912010fc7848547fabbf3dedabcf_layers = {
+                base_layers : {
+                    "Street map (names)" : tile_layer_09ee505e14ffc5eba770c62af36f06cb,
+                    "Satellite photo" : tile_layer_3940ab41790f9ed33b9e0f0ca2ab75dc,
+                },
+                overlays :  {
+                    "LST 2015" : tile_layer_b1ef53d7dd923bbed087a8d2d894343b,
+                    "LST 2016" : tile_layer_ee840e80bc1615fbb51da77a411f95eb,
+                    "LST 2017" : tile_layer_f708346ab56e7305d837cd6210ba34b2,
+                    "LST 2018" : tile_layer_36d9352b32e69a14f9fc49de2a9de700,
+                    "LST 2019" : tile_layer_134114002168746371c4f2eea5ee806a,
+                    "LST 2020" : tile_layer_ed455c1c1a9b85cbc7e2cdb87a387693,
+                    "LST 2021" : tile_layer_2cb27f5198e92f4c8e14a97c5a5d548b,
+                    "LST 2022" : tile_layer_6937419587a08c55b3177afc6b31e130,
+                    "LST 2023" : tile_layer_0909cf0087f0e67582f31116b34ca661,
+                    "LST 2024" : tile_layer_9e551cd5c2355236d4f26a2fb0add823,
+                    "LST 2025" : tile_layer_17a590700d5e3287e5e7cfe91344ff90,
+                    "Change: 2023-2025 minus 2015-2017 (red = hotter)" : tile_layer_b5d9cca836a36f0359f1bc03c456c70c,
+                },
+            };
+            let layer_control_dbb1912010fc7848547fabbf3dedabcf = L.control.layers(
+                layer_control_dbb1912010fc7848547fabbf3dedabcf_layers.base_layers,
+                layer_control_dbb1912010fc7848547fabbf3dedabcf_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_06bb748fb657a3d129bfabe4034157ff);
+
+        
+</script>
+</html>
