@@ -1,0 +1,10 @@
+earthengine-api
+pandas
+numpy
+matplotlib
+scikit-learn
+xgboost
+shap
+pymannkendall
+geopy
+folium
